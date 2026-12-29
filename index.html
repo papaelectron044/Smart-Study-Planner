@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Study Planner</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  display: flex;
+  min-height: 100vh;
+  background: #f1f2fd;
+  color: #1b1f45;
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+
+aside {
+  width: 230px;
+  flex-shrink: 0;
+  background: #1f2450;
+  color: #fff;
+  padding: 24px 14px;
+}
+
+.logo {
+  text-align: center;
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 30px;
+}
+
+.logo span {
+  display: block;
+  font-size: 44px;
+}
+
+nav button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: #fff;
+  padding: 13px 16px;
+  margin-bottom: 6px;
+}
+
+nav button.active,
+nav button:hover {
+  background: #5b50d6;
+}
+
+.dream {
+  margin-top: 40px;
+  text-align: center;
+  background: #2b3166;
+  border-radius: 12px;
+  padding: 20px;
+  font-weight: 700;
+}
+
+main {
+  flex: 1;
+  min-width: 0;
+  padding: 22px 30px;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+input, select, button {
+  font: inherit;
+  color: inherit;
+  border: 1px solid #dcdef5;
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+}
+
+button { cursor: pointer; }
+
+#search { width: min(560px, 70%); }
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  background: #e2e1fb;
+  border-radius: 14px;
+  padding: 18px 28px;
+}
+
+.art { font-size: 72px; }
+h1 { margin: 0; }
+h2 { font-size: 18px; margin: 0 0 14px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+  margin: 16px 0;
+}
+
+.card, .stat {
+  background: #fbfbff;
+  border-radius: 12px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 8px #3c378c12;
+}
+
+.stat {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+
+.stat i {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-style: normal;
+  font-size: 22px;
+}
+
+.stat b {
+  font-size: 26px;
+  display: block;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+}
+
+main > .card { margin-bottom: 16px; }
+.narrow { max-width: 650px; }
+
+form {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+button.main {
+  grid-column: 1 / -1;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.danger { color: #d63a48; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.tabs button.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8e9f8;
+}
+
+.row .title {
+  flex: 1;
+  min-width: 160px;
+  font-weight: 600;
+}
+
+.done .title {
+  text-decoration: line-through;
+  opacity: .5;
+}
+
+.tag {
+  padding: 3px 12px;
+  border-radius: 7px;
+  font-size: 13px;
+  background: #e7e8fd;
+  color: #4a40c0;
+}
+
+.High { background: #fde4e6; color: #d63a48; }
+.Medium { background: #def3e6; color: #218a50; }
+.Low { background: #fff0d9; color: #b86e00; }
+
+.late { color: #d63a48; }
+
+.ring {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), #c9cbe6 0);
+}
+
+.ring span {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+progress {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.center { text-align: center; }
+
+body {
+  --accent: #5b50d6;
+  --card: #fbfbff;
+}
+
+.card, .stat { background: var(--card); }
+
+body.dark {
+  --card: #1d2040;
+  background: #12142b;
+  color: #eceefe;
+}
+
+body.dark .banner {
+  background: #292d5c;
+}
+
+body.dark input,
+body.dark select,
+body.dark button:not(.main):not(.active) {
+  background-color: #262a50;
+  border-color: #3d4274;
+}
+
+body.dark nav button:not(.active) { background: none; }
+body.dark .row { border-color: #343865; }
+
+label {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.auth-switch {
+  margin-top: 14px;
+}
+
+.auth-switch button {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.message {
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+[hidden] { display: none !important; }
+
+@media (max-width: 850px) {
+  body { flex-direction: column; }
+  aside { width: 100%; padding: 10px; }
+  .logo, .dream { display: none; }
+  nav { display: flex; overflow-x: auto; }
+  nav button {
+    width: auto;
+    white-space: nowrap;
+    margin: 0;
+  }
+  main { padding: 14px; }
+  .grid, form { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<aside>
+  <div class="logo"><span>🎓</span>Smart<br>Study Planner</div>
+  <nav id="nav"></nav>
+  <div class="dream">🚀<br>Dream Big...<br>Study Smart!</div>
+</aside>
+
+<main>
+
+<header>
+  <input id="search" type="search" placeholder="🔍 Search tasks...">
+  <div>
+    <button id="themeBtn">🌓</button>
+    <button id="userBtn">👤 Log in</button>
+  </div>
+</header>
+
+<div data-view="dashboard">
+  <section class="banner">
+    <div class="art">🧑‍💻</div>
+    <div>
+      <h1 id="welcome"></h1>
+      <p>Plan your studies, achieve your goals.</p>
+    </div>
+  </section>
+  <div class="stats"></div>
+  <div class="grid">
+    <section class="card">
+      <h2>✅ Your Tasks</h2>
+      <div class="list" data-limit="4"></div>
+    </section>
+    <section class="card progress"></section>
+  </div>
+</div>
+
+<div data-view="add">
+  <section class="card narrow">
+    <h2 id="formTitle"></h2>
+    <form id="taskForm">
+      <input id="title" placeholder="Enter task title..." required>
+      <select id="subject">
+        <option>Java</option><option>DSA</option>
+        <option>Aptitude</option><option>OS</option>
+        <option>DBMS</option><option>CN</option>
+        <option>Maths</option><option>Project</option>
+        <option>Other</option>
+      </select>
+      <input id="date" type="date" required>
+      <select id="priority">
+        <option>High</option><option>Medium</option><option>Low</option>
+      </select>
+      <button type="button" class="main" id="saveTask"></button>
+    </form>
+  </section>
+</div>
+
+<div data-view="tasks">
+  <section class="card">
+    <h2>📋 My Tasks</h2>
+    <div class="tabs"></div>
+    <div class="list"></div>
+  </section>
+</div>
+
+<div data-view="analytics">
+  <div class="stats"></div>
+  <div class="grid">
+    <section class="card" id="subjects"></section>
+    <section class="card progress"></section>
+  </div>
+</div>
+
+<div data-view="settings">
+  <section class="card narrow">
+    <h2>⚙️ Settings</h2>
+    <label>Your name <input id="name"></label>
+    <label>Theme
+      <select id="theme">
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
+    <label>Accent colour <input type="color" id="accent"></label>
+    <label>Text size
+      <select id="size">
+        <option value="90">Small</option>
+        <option value="100">Normal</option>
+        <option value="115">Large</option>
+      </select>
+    </label>
+    <button id="clear" class="danger">Delete all tasks</button>
+  </section>
+</div>
+
+<!-- LOGIN AND SIGNUP -->
+<div data-view="login">
+
+  <section class="card narrow" id="loginBox">
+    <h2>🔐 Student Login</h2>
+
+    <label>Email
+      <input type="email" id="email" required>
+    </label>
+
+    <label>Password
+      <input type="password" id="password" required>
+    </label>
+
+    <button class="main" id="loginBtn">Log in</button>
+
+    <p class="auth-switch">
+      Don't have an account?
+      <button type="button" id="showSignup">Create account</button>
+    </p>
+
+    <p id="loginMessage" class="message"></p>
+  </section>
+
+  <section class="card narrow" id="signupBox" hidden>
+    <h2>📝 Student Registration</h2>
+
+    <label>Full Name
+      <input type="text" id="regName" required>
+    </label>
+
+    <label>Email
+      <input type="email" id="regEmail" required>
+    </label>
+
+    <label>Password
+      <input type="password" id="regPassword" minlength="6" required>
+    </label>
+
+    <button class="main" id="registerBtn">Create Account</button>
+
+    <p class="auth-switch">
+      Already have an account?
+      <button type="button" id="showLogin">Login here</button>
+    </p>
+
+    <p id="signupMessage" class="message"></p>
+  </section>
+
+  <section class="card narrow" id="account" hidden>
+    <h2>👤 Your Account</h2>
+    <p>Logged in as <b id="userEmail"></b></p>
+    <button id="logout" class="danger">Log out</button>
+  </section>
+
+</div>
+
+</main>
+
+<script>
+  const $ = id => document.getElementById(id);
+const all = s => document.querySelectorAll(s);
+
+const API = 'http://localhost:8080/api/students';
+const TASK_API = 'http://localhost:8080/api/tasks';
+
+const load = (k, f) => {
+  try {
+    return JSON.parse(localStorage.getItem(k)) ?? f;
+  } catch {
+    return f;
+  }
+};
+
+const save = (k, v) => {
+  try {
+    localStorage.setItem(k, JSON.stringify(v));
+  } catch {}
+};
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g,
+  c => '&#' + c.charCodeAt(0) + ';');
+
+const iso = (n = 0) => {
+  const d = new Date();
+  d.setDate(d.getDate() + n);
+  return new Date(d - d.getTimezoneOffset() * 60000)
+    .toISOString().slice(0, 10);
+};
+
+const sample = [
+  ['Complete Java OOPs Concepts','Java',0,'High'],
+  ['Practice Array Problems','DSA',0,'Medium'],
+  ['Read OS Chapter 1','OS',3,'Medium'],
+  ['Maths Assignment','Maths',-1,'High'],
+  ['DBMS Notes','DBMS',2,'Low',true]
+].map(([title, subject, n, priority, done = false], i) => ({
+  id: i + 1,
+  title,
+  subject,
+  date: iso(n),
+  priority,
+  done
+}));
+
+let tasks = load('ssp-tasks', sample);
+
+let prefs = {
+  name: 'Student',
+  theme: 'light',
+  accent: '#5b50d6',
+  size: '100',
+  ...load('ssp-prefs', {})
+};
+
+let email = load('ssp-email', '');
+let filter = 'All';
+let editing = null;
+
+const late = t => !t.done && t.date && t.date < iso();
+
+const tests = {
+  All: () => true,
+  Pending: t => !t.done,
+  Completed: t => t.done,
+  Overdue: late
+};
+
+const names = {
+  dashboard: '🏠 Dashboard',
+  add: '➕ Add Task',
+  tasks: '📋 My Tasks',
+  analytics: '📊 Analytics',
+  settings: '⚙️ Settings'
+};
+
+// BACKEND REQUEST FUNCTION
+async function apiRequest(url, options = {}) {
+  const response = await fetch(url, options);
+  const text = await response.text();
+
+  if (!response.ok) {
+    throw new Error(text || 'Server error: ' + response.status);
+  }
+
+  if (!text) return null;
+
+  try {
+    return JSON.parse(text);
+  } catch {
+    return text;
+  }
+}
+
+// DATABASE TASK TO FRONTEND TASK
+function convertTask(t) {
+  return {
+    id: t.id,
+    title: t.title || '',
+    subject: t.subject || 'Other',
+    date: t.dueDate || '',
+    priority: t.priority || 'Medium',
+    done: String(t.status).toLowerCase() === 'completed',
+    description: t.description || ''
+  };
+}
+
+// FRONTEND TASK TO DATABASE TASK
+function convertToBackend(t) {
+  return {
+    title: t.title,
+    description: t.description || '',
+    subject: t.subject,
+    dueDate: t.date,
+    priority: t.priority,
+    status: t.done ? 'Completed' : 'Pending'
+  };
+}
+
+// LOAD TASKS FROM MYSQL
+async function loadTasks() {
+  if (!email) return;
+
+  const result = await apiRequest(
+    TASK_API + '?email=' + encodeURIComponent(email)
+  );
+
+  if (!Array.isArray(result)) {
+    throw new Error('Invalid task data received from server');
+  }
+
+  tasks = result.map(convertTask);
+  render();
+}
+
+// SAVE TASK TO DATABASE
+async function createDatabaseTask(task) {
+  await apiRequest(
+    TASK_API + '?email=' + encodeURIComponent(email),
+    {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(convertToBackend(task))
+    }
+  );
+
+  await loadTasks();
+}
+
+// UPDATE DATABASE TASK
+async function updateDatabaseTask(task) {
+  await apiRequest(
+    TASK_API + '/' + task.id +
+    '?email=' + encodeURIComponent(email),
+    {
+      method: 'PUT',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(convertToBackend(task))
+    }
+  );
+
+  await loadTasks();
+}
+
+// DELETE DATABASE TASK
+async function deleteDatabaseTask(id) {
+  await apiRequest(
+    TASK_API + '/' + id +
+    '?email=' + encodeURIComponent(email),
+    {
+      method: 'DELETE'
+    }
+  );
+
+  await loadTasks();
+}
+
+const lateCheck = t => !t.done && t.date < iso();
+
+function show(view) {
+  all('[data-view]').forEach(el => {
+    el.hidden = el.dataset.view !== view;
+  });
+
+  all('#nav button').forEach(b => {
+    b.classList.toggle('active', b.dataset.go === view);
+  });
+
+  window.scrollTo(0, 0);
+}
+
+function fillForm(t) {
+  editing = t || null;
+  $('taskForm').reset();
+
+  if (t) {
+    ['title', 'subject', 'date', 'priority'].forEach(k => {
+      $(k).value = t[k];
+    });
+  }
+
+  $('formTitle').textContent = t ? 'Edit Task' : 'Add New Task';
+  $('saveTask').textContent = t ? 'Save Task' : 'Add Task 🚀';
+}
+
+function applyPrefs() {
+  document.body.classList.toggle('dark', prefs.theme === 'dark');
+  document.body.style.setProperty('--accent', prefs.accent);
+  document.body.style.zoom = prefs.size / 100;
+
+  ['name', 'theme', 'accent', 'size'].forEach(k => {
+    $(k).value = prefs[k];
+  });
+
+  save('ssp-prefs', prefs);
+  render();
+}
+
+function render() {
+  const total = tasks.length;
+  const done = tasks.filter(t => t.done).length;
+  const pct = total ? Math.round(done / total * 100) : 0;
+  const q = $('search').value.toLowerCase();
+
+  $('welcome').textContent = 'Welcome Back, ' + prefs.name + '! 👋';
+  $('userBtn').textContent = '👤 ' + (email || 'Log in');
+
+  $('loginBox').hidden = !!email;
+  $('signupBox').hidden = true;
+  $('account').hidden = !email;
+  $('userEmail').textContent = email;
+
+  all('.stats').forEach(el => {
+    el.innerHTML = [
+      ['#3f7df6','📋',total,'Total Tasks'],
+      ['#2aa861','✓',done,'Completed'],
+      ['#fb9a1b','🕒',total-done,'Pending'],
+      ['#ee4b55','⚠',tasks.filter(lateCheck).length,'Overdue']
+    ].map(([c,i,n,l]) =>
+      `<div class="stat">
+        <i style="background:${c}">${i}</i>
+        <div><b>${n}</b>${l}</div>
+      </div>`
+    ).join('');
+  });
+
+  all('.list').forEach(el => {
+    const limit = Number(el.dataset.limit);
+
+    let rows = tasks.filter(t =>
+      (limit || tests[filter](t)) &&
+      (t.title + ' ' + t.subject).toLowerCase().includes(q)
+    );
+
+    if (limit) rows = rows.slice(0, limit);
+
+    el.innerHTML = rows.map(t =>
+      `<div class="row ${t.done ? 'done' : ''}">
+        <input type="checkbox" data-toggle="${t.id}" ${t.done ? 'checked' : ''}>
+        <span class="title">
+          ${esc(t.title)}
+          <span class="tag">${esc(t.subject)}</span>
+        </span>
+        <span class="${lateCheck(t) ? 'late' : ''}">📅 ${esc(t.date)}</span>
+        <span class="tag ${esc(t.priority)}">${esc(t.priority)}</span>
+        <button data-edit="${t.id}">✏️</button>
+        <button data-delete="${t.id}">🗑️</button>
+      </div>`
+    ).join('') || '<p>No tasks here.</p>';
+  });
+
+  all('.tabs').forEach(el => {
+    el.innerHTML = Object.keys(tests).map(k =>
+      `<button data-filter="${k}" class="${k === filter ? 'active' : ''}">${k}</button>`
+    ).join('');
+  });
+
+  all('.progress').forEach(el => {
+    el.innerHTML =
+      `<h2>📈 Study Progress</h2>
+       <div class="ring" style="--p:${pct}">
+         <span>${pct}%</span>
+       </div>
+       <p class="center">${done} of ${total} Tasks Completed</p>`;
+  });
+
+  $('subjects').innerHTML =
+    '<h2>Progress by subject</h2>' +
+    [...new Set(tasks.map(t => t.subject))].map(s => {
+      const a = tasks.filter(t => t.subject === s);
+      const d = a.filter(t => t.done).length;
+      return `<p>${esc(s)}: ${d}/${a.length}
+        <progress max="${a.length}" value="${d}"></progress>
+      </p>`;
+    }).join('');
+}
+
+const commit = () => {
+  save('ssp-tasks', tasks);
+  render();
+};
+
+// NAVIGATION
+$('nav').innerHTML = Object.entries(names).map(([k,n]) =>
+  `<button data-go="${k}">${n}</button>`
+).join('');
+
+// BUTTON ACTIONS
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button, input');
+  if (!b) return;
+
+  const {go, filter:f, edit, toggle, delete:del} = b.dataset;
+
+  if (go) {
+    if (go === 'add') fillForm();
+    show(go);
+  }
+
+  else if (f) {
+    filter = f;
+    render();
+  }
+
+  else if (edit) {
+    fillForm(tasks.find(t => String(t.id) === edit));
+    show('add');
+  }
+
+  else if (del) {
+    try {
+      if (email) {
+        await deleteDatabaseTask(del);
+      } else {
+        tasks = tasks.filter(t => String(t.id) !== del);
+        commit();
+      }
+    } catch (error) {
+      alert('Delete failed: ' + error.message);
+    }
+  }
+
+  else if (toggle) {
+    const t = tasks.find(x => String(x.id) === toggle);
+    if (!t) return;
+
+    t.done = !t.done;
+
+    try {
+      if (email) {
+        await updateDatabaseTask(t);
+      } else {
+        commit();
+      }
+    } catch (error) {
+      t.done = !t.done;
+      render();
+      alert('Update failed: ' + error.message);
+    }
+  }
+});
+
+// ADD / EDIT TASK
+async function saveTask() {
+  if (!$('taskForm').reportValidity()) return;
+
+  const data = {
+    title: $('title').value.trim(),
+    subject: $('subject').value,
+    date: $('date').value,
+    priority: $('priority').value,
+    done: false,
+    description: ''
+  };
+
+  if (!data.title) return;
+
+  const wasEditing = !!editing;
+
+  try {
+    if (email) {
+      if (wasEditing) {
+        const updatedTask = {
+          ...editing,
+          ...data,
+          done: editing.done
+        };
+
+        await updateDatabaseTask(updatedTask);
+      } else {
+        await createDatabaseTask(data);
+      }
+    } else {
+      if (wasEditing) {
+        Object.assign(editing, data);
+      } else {
+        tasks.push({
+          id: Date.now(),
+          ...data
+        });
+      }
+
+      commit();
+    }
+
+    editing = null;
+    $('taskForm').reset();
+    show('tasks');
+
+    alert(wasEditing ? 'Task updated successfully!' : 'Task added successfully!');
+
+  } catch (error) {
+    alert('Task save failed: ' + error.message);
+  }
+}
+
+// STUDENT LOGIN
+async function login() {
+  if (!$('email').reportValidity() ||
+      !$('password').reportValidity()) return;
+
+  const userEmail = $('email').value.trim();
+  const userPassword = $('password').value;
+
+  $('loginMessage').textContent = 'Checking login...';
+
+  try {
+    const result = await apiRequest(API + '/login', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        email: userEmail,
+        passwordHash: userPassword
+      })
+    });
+
+    if (result !== 'Login successful!') {
+      throw new Error('Invalid email or password');
+    }
+
+    email = userEmail;
+    save('ssp-email', email);
+
+    await loadTasks();
+
+    $('password').value = '';
+    $('loginMessage').textContent = '';
+
+    render();
+    show('dashboard');
+
+    alert('Login successful! Your database tasks are loaded.');
+
+  } catch (error) {
+    email = '';
+    save('ssp-email', '');
+    $('loginMessage').textContent = error.message;
+  }
+}
+
+// STUDENT REGISTRATION
+async function registerStudent() {
+  if (!$('regName').reportValidity() ||
+      !$('regEmail').reportValidity() ||
+      !$('regPassword').reportValidity()) return;
+
+  const student = {
+    name: $('regName').value.trim(),
+    email: $('regEmail').value.trim(),
+    passwordHash: $('regPassword').value
+  };
+
+  $('registerBtn').disabled = true;
+  $('signupMessage').textContent = 'Creating account...';
+
+  try {
+    const result = await apiRequest(API + '/register', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(student)
+    });
+
+    $('signupMessage').textContent =
+      result || 'Registration successful! Please login.';
+
+    $('email').value = student.email;
+    $('regPassword').value = '';
+
+    $('signupBox').hidden = true;
+    $('loginBox').hidden = false;
+
+  } catch (error) {
+    $('signupMessage').textContent = error.message;
+  } finally {
+    $('registerBtn').disabled = false;
+  }
+}
+
+// LOGOUT
+function logout() {
+  email = '';
+  save('ssp-email', '');
+
+  tasks = load('ssp-tasks', sample);
+
+  render();
+  show('login');
+}
+
+// EVENT LISTENERS
+$('saveTask').onclick = saveTask;
+$('loginBtn').onclick = login;
+$('registerBtn').onclick = registerStudent;
+
+$('showSignup').onclick = () => {
+  $('loginBox').hidden = true;
+  $('signupBox').hidden = false;
+  $('loginMessage').textContent = '';
+  $('signupMessage').textContent = '';
+};
+
+$('showLogin').onclick = () => {
+  $('signupBox').hidden = true;
+  $('loginBox').hidden = false;
+  $('signupMessage').textContent = '';
+};
+
+$('password').onkeydown = e => {
+  if (e.key === 'Enter') login();
+};
+
+$('regPassword').onkeydown = e => {
+  if (e.key === 'Enter') registerStudent();
+};
+
+$('logout').onclick = logout;
+
+$('userBtn').onclick = () => {
+  show('login');
+};
+
+$('themeBtn').onclick = () => {
+  prefs.theme = prefs.theme === 'dark' ? 'light' : 'dark';
+  applyPrefs();
+};
+
+['name', 'theme', 'accent', 'size'].forEach(k => {
+  $(k).onchange = () => {
+    prefs[k] = $(k).value.trim() || 'Student';
+    applyPrefs();
+  };
+});
+
+$('clear').onclick = async () => {
+  if (!confirm('Are you sure you want to delete all tasks?')) return;
+
+  try {
+    if (email) {
+      for (const task of [...tasks]) {
+        await deleteDatabaseTask(task.id);
+      }
+      await loadTasks();
+    } else {
+      tasks = [];
+      commit();
+    }
+
+    alert('All tasks deleted successfully!');
+  } catch (error) {
+    alert('Could not delete all tasks: ' + error.message);
+  }
+};
+
+$('search').addEventListener('input', render);
+
+// INITIAL LOAD
+async function initializeApp() {
+  applyPrefs();
+
+  if (email) {
+    try {
+      await loadTasks();
+      render();
+      show('dashboard');
+    } catch (error) {
+      email = '';
+      save('ssp-email', '');
+      render();
+      show('login');
+      alert('Please login again: ' + error.message);
+    }
+  } else {
+    render();
+    show('dashboard');
+  }
+}
+
+initializeApp();
+</script>
+
+</body>
+</html>
